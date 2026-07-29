@@ -1,0 +1,161 @@
+@import "tailwindcss" source("../");
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Chakra+Petch:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-void: #05050a;
+  --bg-panel: #0c0d18;
+  --bg-panel-2: #10121f;
+  --neon-pink: #ff2f6e;
+  --neon-cyan: #2fe5ff;
+  --neon-violet: #8b5cff;
+  --neon-lime: #39ff88;
+  --neon-amber: #ffb020;
+  --text-dim: #8b93b0;
+  --border-glow: rgba(139, 92, 255, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-void);
+  color: #eef0fb;
+  font-family: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+}
+
+code {
+  font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Neon grid backdrop */
+.neon-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(139, 92, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 255, 0.14) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  animation: grid-drift 30s linear infinite;
+}
+
+@keyframes grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 44px 88px, 44px 88px; }
+}
+
+.neon-glow-orb {
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.text-glow-pink {
+  text-shadow: 0 0 8px rgba(255, 47, 110, 0.9), 0 0 28px rgba(255, 47, 110, 0.5);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(47, 229, 255, 0.9), 0 0 28px rgba(47, 229, 255, 0.5);
+}
+
+.card-glow {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-glow:hover {
+  transform: translateY(-6px);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--glow-color, rgba(139, 92, 255, 0.6)); }
+  50% { box-shadow: 0 0 0 10px transparent; }
+}
+
+.whatsapp-pulse {
+  animation: pulse-glow 2.4s ease-out infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(47, 229, 255, 0.08), transparent);
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  8% { opacity: 0.6; }
+  10% { opacity: 1; }
+  45% { opacity: 1; }
+  47% { opacity: 0.4; }
+  49% { opacity: 1; }
+}
+
+.flicker {
+  animation: flicker 4.5s infinite;
+}
+
+.badge-24-7 {
+  background: conic-gradient(from 180deg, var(--neon-lime), var(--neon-cyan), var(--neon-violet), var(--neon-lime));
+  animation: spin-slow 6s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.reveal {
+  animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--neon-violet), var(--neon-cyan));
+  border-radius: 6px;
+}
